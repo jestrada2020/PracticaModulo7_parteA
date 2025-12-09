@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Módulo 7 - Conversión de Unidades</title>
+            <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            color: #64748b;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .objectives {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 25px;
+            margin-bottom: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.08);
+        }
+        
+        .objectives h2 {
+            color: #3b82f6;
+            margin-bottom: 18px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .objectives ul {
+            list-style-type: none;
+        }
+        
+        .objectives li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            color: #1e293b;
+        }
+        
+        .objectives li:before {
+            content: "✓";
+            color: #3b82f6;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .module-explanation {
+            background: linear-gradient(135deg, #fef3c7 0%, rgba(254, 243, 199, 0.5) 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 25px;
+            margin-bottom: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.08);
+        }
+        
+        .module-explanation h2 {
+            color: #f59e0b;
+            margin-bottom: 18px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .module-explanation p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #1e293b;
+        }
+        
+        .exercise {
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fafbfc 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        
+        .exercise:hover {
+            border-color: #a5b4fc;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        .exercise h3 {
+            color: #6366f1;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 600;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #a5b4fc;
+        }
+        
+        .context, .data, .solution {
+            margin-bottom: 20px;
+            padding: 18px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            border-left: 3px solid #10b981;
+        }
+        
+        .context strong, .data strong, .solution strong {
+            color: #10b981;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        
+        .questions {
+            margin-top: 20px;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 18px;
+            background-color: #fafbfc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .question p {
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        
+        .answer-input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1.05em;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            background-color: #ffffff;
+        }
+        
+        .button {
+            padding: 14px 32px;
+            font-size: 1.05em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-reset {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(100, 116, 139, 0.3);
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 35px 0;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #d1fae5 0%, rgba(209, 250, 229, 0.5) 100%);
+            border-left: 4px solid #10b981;
+            padding: 30px;
+            margin-top: 35px;
+            border-radius: 12px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1);
+        }
+        
+        .score {
+            font-size: 2.5em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .score-pass {
+            color: #10b981;
+        }
+        
+        .score-fail {
+            color: #ef4444;
+        }
+        
+        .feedback {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 1.15em;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.95em;
+        }
+        
+        /* Estilos para MathJax/LaTeX */
+        .MathJax, .MathJax_Display {
+            font-size: 1.1em !important;
+        }
+        
+        mjx-container {
+            margin: 8px 0 !important;
+        }
+        
+        mjx-container[jax="CHTML"][display="true"] {
+            margin: 1em 0 !important;
+        }
+        
+        .math-inline {
+            color: #6366f1;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .button {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+    
+    <!-- MathJax para renderizado LaTeX profesional -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\(', '\)']],
+                displayMath: [['$$', '$$'], ['\[', '\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                packages: {'[+]': ['ams', 'newcommand', 'configmacros']}
+            },
+            svg: {
+                fontCache: 'global',
+                scale: 1.1
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="score-display" id="scoreDisplay">Puntuación: $\frac{0}{50}$</div>
+    
+    <div class="container">
+        <header>
+            <h1>Práctica Módulo 7</h1>
+            <h2>Conversión de Unidades</h2>
+            <p class="subtitle">Aplicaciones en Producción Pecuaria</p>
+        </header>
+        
+        <div class="objectives">
+            <h2>Objetivos de Aprendizaje</h2>
+            <ul>
+                <li>Dominar conversiones de unidades de longitud, masa, volumen y área</li>
+                <li>Aplicar factores de conversión en contextos pecuarios</li>
+                <li>Trabajar con unidades del sistema internacional y sistema inglés</li>
+                <li>Interpretar y convertir unidades de concentración y dosificación</li>
+            </ul>
+        </div>
+        
+        <section class="explanation">
+            <h3>Conversión de Unidades</h3>
+            <p>Este módulo desarrolla habilidades para realizar conversiones entre diferentes unidades de medida, competencia esencial en la producción pecuaria sostenible. La conversión de unidades es la transformación del valor numérico de una magnitud física expresada en una unidad de medida específica a otro valor numérico equivalente en otra unidad de la misma naturaleza.</p>
+            <p>En la práctica pecuaria, constantemente se requiere convertir entre unidades de masa (kilogramos, libras, toneladas), volumen (litros, galones, metros cúbicos), longitud (metros, pies, pulgadas), área (hectáreas, metros cuadrados), temperatura (Celsius, Fahrenheit), y concentración (porcentajes, partes por millón). El módulo aborda el Sistema Internacional de Unidades (SI), sistemas anglosajones de medición, factores de conversión, conversiones simples y encadenadas, y la importancia de mantener coherencia dimensional en cálculos.</p>
+            <p>Los estudiantes comprenderán que la producción pecuaria moderna se basa en la conversión precisa de unidades para planear procesos, analizar eficiencias, cumplir normativas internacionales, interpretar estudios científicos y comunicarse efectivamente con diversos actores del sector.</p>
+        </section>
+        
+        <div class="tables-container">
+            <div class="table-box">
+                <h3>Longitud</h3>
+                <table>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Equivalencia</th>
+                        <th>Sistema</th>
+                    </tr>
+                    <tr>
+                        <td>1 kilómetro (km)</td>
+                        <td>= 1,000 m</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 metro (m)</td>
+                        <td>= 100 cm = 1,000 mm</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 hectómetro</td>
+                        <td>= 100 m</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 pulgada (in)</td>
+                        <td>= 2.54 cm</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>1 pie (ft)</td>
+                        <td>= 30.48 cm = 12 in</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>1 yarda (yd)</td>
+                        <td>= 91.44 cm = 3 ft</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>1 milla</td>
+                        <td>= 1.609 km</td>
+                        <td>Inglés</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="table-box">
+                <h3>Masa</h3>
+                <table>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Equivalencia</th>
+                        <th>Sistema</th>
+                    </tr>
+                    <tr>
+                        <td>1 tonelada (t)</td>
+                        <td>= 1,000 kg</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 kilogramo (kg)</td>
+                        <td>= 1,000 g</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 gramo (g)</td>
+                        <td>= 1,000 mg</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 libra (lb)</td>
+                        <td>= 0.4536 kg = 453.6 g</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>1 onza (oz)</td>
+                        <td>= 28.35 g</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>1 arroba (@)</td>
+                        <td>= 12.5 kg</td>
+                        <td>Tradicional</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="table-box">
+                <h3>Volumen y Capacidad</h3>
+                <table>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Equivalencia</th>
+                        <th>Sistema</th>
+                    </tr>
+                    <tr>
+                        <td>1 metro cúbico ($m^{3}$)</td>
+                        <td>= 1,000 L</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 litro (L)</td>
+                        <td>= 1,000 mL = 1 d$m^{3}$</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 galón (gal)</td>
+                        <td>= 3.785 L</td>
+                        <td>Inglés</td>
+                    </tr>
+                    <tr>
+                        <td>1 cuarto (qt)</td>
+                        <td>= 0.946 L</td>
+                        <td>Inglés</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="table-box">
+                <h3>Área</h3>
+                <table>
+                    <tr>
+                        <th>Unidad</th>
+                        <th>Equivalencia</th>
+                        <th>Sistema</th>
+                    </tr>
+                    <tr>
+                        <td>1 hectárea (ha)</td>
+                        <td>= 10,000 $m^{2}$ = 100 a</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 kilómetro cuadrado</td>
+                        <td>= 100 ha</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 área (a)</td>
+                        <td>= 100 $m^{2}$</td>
+                        <td>SI</td>
+                    </tr>
+                    <tr>
+                        <td>1 fanegada</td>
+                        <td>= 6,400 $m^{2}$ (Colombia)</td>
+                        <td>Tradicional</td>
+                    </tr>
+                    <tr>
+                        <td>1 acre</td>
+                        <td>= 4,047 $m^{2}$ = 0.4047 ha</td>
+                        <td>Inglés</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 1: Conversión de Peso de Animales</h3>
+            <div class="exercise-content">
+                <p>Un cerdo pesa 242 libras. Convertir a kilogramos.</p>
+                <p><strong>Solución:</strong> 242 lb × <input type="text" class="answer-input" data-answer="0.4536" data-points="2"> = <input type="text" class="answer-input" data-answer="109.77" data-points="2"> kg $\approx$ <input type="text" class="answer-input" data-answer="110" data-points="1"> kg</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 2: Área de Potreros</h3>
+            <div class="exercise-content">
+                <p>Un potrero tiene 8.5 hectáreas. Convertir a $m^{2}$ y a acres.</p>
+                <p><strong>A $m^{2}$:</strong> 8.5 ha × <input type="text" class="answer-input" data-answer="10000" data-points="2"> = <input type="text" class="answer-input" data-answer="85000" data-points="2"> $m^{2}$</p>
+                <p><strong>A acres:</strong> 8.5 ha × <input type="text" class="answer-input" data-answer="0.4047" data-points="2"> = <input type="text" class="answer-input" data-answer="21" data-points="2"> acres</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 3: Consumo de Agua</h3>
+            <div class="exercise-content">
+                <p>Una vaca consume 15 galones de agua al día. Convertir a litros.</p>
+                <p><strong>Solución:</strong> 15 gal × <input type="text" class="answer-input" data-answer="3.785" data-points="2"> = <input type="text" class="answer-input" data-answer="56.78" data-points="2"> L/día</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 4: Dosificación de Medicamentos</h3>
+            <div class="exercise-content">
+                <p>Dosis: 5 mg por kg de peso vivo. Presentación: solución al $10\%$ (100 mg/mL). Animal: cerdo de 220 lb.</p>
+                <p><strong>Paso 1:</strong> Convertir peso a kg: 220 lb × <input type="text" class="answer-input" data-answer="0.4536" data-points="2"> = <input type="text" class="answer-input" data-answer="99.79" data-points="2"> $\approx$ <input type="text" class="answer-input" data-answer="100" data-points="1"> kg</p>
+                <p><strong>Paso 2:</strong> Calcular dosis total: 5 mg/kg × <input type="text" class="answer-input" data-answer="100" data-points="2"> = <input type="text" class="answer-input" data-answer="500" data-points="2"> mg</p>
+                <p><strong>Paso 3:</strong> Volumen a aplicar: 500 mg × <input type="text" class="answer-input" data-answer="0.01" data-points="2"> = <input type="text" class="answer-input" data-answer="5" data-points="2"> mL</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 5: Altura de Instalaciones</h3>
+            <div class="exercise-content">
+                <p>Un galpón debe tener mínimo 3.5 metros de altura. ¿Cuántos pies son? (1 pie = 30.48 cm)</p>
+                <p><strong>Solución:</strong> 3.5 m × <input type="text" class="answer-input" data-answer="3.281" data-points="2"> = <input type="text" class="answer-input" data-answer="11.48" data-points="2"> pies $\approx$ <input type="text" class="answer-input" data-answer="11.5" data-points="1"> pies</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 6: Peso de Lote</h3>
+            <div class="exercise-content">
+                <p>Un lote de 50 pollos pesa 2,875 onzas en total.</p>
+                <ol>
+                    <li>Convertir a kilogramos: 2,875 oz × <input type="text" class="answer-input" data-answer="0.02835" data-points="2"> = <input type="text" class="answer-input" data-answer="81.51" data-points="2"> kg</li>
+                    <li>Calcular peso promedio por pollo en gramos: <input type="text" class="answer-input" data-answer="1630.2" data-points="2"> g</li>
+                    <li>Si el objetivo es 2 kg por pollo, ¿se cumple? <input type="text" class="answer-input" data-answer="No" data-points="1"></li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 7: Capacidad de Tanque</h3>
+            <div class="exercise-content">
+                <p>Un tanque de agua tiene 2.8 $m^{3}$ de capacidad.</p>
+                <ol>
+                    <li>Convertir a litros: 2.8 $m^{3}$ × <input type="text" class="answer-input" data-answer="1000" data-points="2"> = <input type="text" class="answer-input" data-answer="2800" data-points="2"> L</li>
+                    <li>Convertir a galones: <input type="text" class="answer-input" data-answer="740.3" data-points="2"> gal</li>
+                    <li>Si se llena a ¾, ¿cuántos litros tiene? <input type="text" class="answer-input" data-answer="2100" data-points="2"> L</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 8: Cerca de Potrero</h3>
+            <div class="exercise-content">
+                <p>Se necesita cercar un potrero rectangular de 2.5 hectáreas con proporción largo:ancho de 2:1.</p>
+                <ol>
+                    <li>Calcule dimensiones en metros: Largo = <input type="text" class="answer-input" data-answer="250" data-points="2"> m, Ancho = <input type="text" class="answer-input" data-answer="125" data-points="2"> m</li>
+                    <li>Calcule perímetro en metros: <input type="text" class="answer-input" data-answer="750" data-points="2"> m</li>
+                    <li>Convierta a pies: <input type="text" class="answer-input" data-answer="2460.6" data-points="2"> pies</li>
+                    <li>Si el alambre viene en rollos de 400 m, ¿cuántos rollos necesita para 3 hilos? <input type="text" class="answer-input" data-answer="5.625" data-points="2"> rollos</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 9: Concentración de Alimento</h3>
+            <div class="exercise-content">
+                <p>Un concentrado debe tener 180 g de proteína por kg.</p>
+                <ol>
+                    <li>Exprese como porcentaje: <input type="text" class="answer-input" data-answer="18" data-points="2"> %</li>
+                    <li>Exprese como mg por g: <input type="text" class="answer-input" data-answer="180" data-points="2"> mg/g</li>
+                    <li>Para 2.5 toneladas, ¿cuántos kg de proteína? <input type="text" class="answer-input" data-answer="450" data-points="2"> kg</li>
+                    <li>Si viene en bultos de 88 lb, ¿cuántos kg por bulto? <input type="text" class="answer-input" data-answer="39.92" data-points="2"> kg</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 10: Producción de Leche</h3>
+            <div class="exercise-content">
+                <p>Una vaca produce 6.8 galones de leche al día.</p>
+                <ol>
+                    <li>Convertir a litros: <input type="text" class="answer-input" data-answer="25.74" data-points="2"> L</li>
+                    <li>Producción mensual (30 días) en litros: <input type="text" class="answer-input" data-answer="772.2" data-points="2"> L</li>
+                    <li>Producción anual en $m^{3}$: <input type="text" class="answer-input" data-answer="9.4" data-points="2"> $m^{3}$</li>
+                    <li>Si densidad leche = 1.03 kg/L, ¿peso diario en kg? <input type="text" class="answer-input" data-answer="26.5" data-points="2"> kg</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 11: Conversión de Área</h3>
+            <div class="exercise-content">
+                <p>Un terreno tiene las siguientes medidas:</p>
+                <ul>
+                    <li>Opción A: 3.2 hectáreas</li>
+                    <li>Opción B: 8 acres</li>
+                    <li>Opción C: 2 fanegadas</li>
+                </ul>
+                <ol>
+                    <li>Convierta todo a $m^{2}$: A = <input type="text" class="answer-input" data-answer="32000" data-points="2">, B = <input type="text" class="answer-input" data-answer="32376" data-points="2">, C = <input type="text" class="answer-input" data-answer="12800" data-points="2"></li>
+                    <li>Ordene de mayor a menor: <input type="text" class="answer-input" data-answer="B, A, C" data-points="2"></li>
+                    <li>Exprese cada uno en hectáreas: A = <input type="text" class="answer-input" data-answer="3.2" data-points="1">, B = <input type="text" class="answer-input" data-answer="8" data-points="1">, C = <input type="text" class="answer-input" data-answer="1.28" data-points="2"></li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 12: Volumen de Alimento</h3>
+            <div class="exercise-content">
+                <p>Un silo cilíndrico: diámetro 4 m, altura 6 m.</p>
+                <ol>
+                    <li>Calcule volumen en $m^{3}$ (V = πr²h): <input type="text" class="answer-input" data-answer="75.4" data-points="2"> $m^{3}$</li>
+                    <li>Convierta a litros: <input type="text" class="answer-input" data-answer="75400" data-points="2"> L</li>
+                    <li>Si almacena maíz (densidad 0.72 kg/L), ¿peso total en toneladas? <input type="text" class="answer-input" data-answer="54.29" data-points="2"> toneladas</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 13: Carga Animal</h3>
+            <div class="exercise-content">
+                <p>Recomendación: 2.5 vacas por hectárea. Potrero: 15 acres.</p>
+                <ol>
+                    <li>Convertir acres a hectáreas: <input type="text" class="answer-input" data-answer="6.07" data-points="2"> ha</li>
+                    <li>Calcular número máximo de vacas: <input type="text" class="answer-input" data-answer="15.18" data-points="2"> vacas</li>
+                    <li>Si cada vaca necesita 60 L agua/día, ¿consumo total en galones? <input type="text" class="answer-input" data-answer="2397" data-points="2"> gal</li>
+                    <li>Dimensionar tanque (reserve 3 días): <input type="text" class="answer-input" data-answer="540" data-points="2"> L</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 14: Transporte de Ganado</h3>
+            <div class="exercise-content">
+                <p>Camión capacidad: 15,000 libras. Vacas promedio: 520 kg c/u.</p>
+                <ol>
+                    <li>Convertir capacidad a kg: <input type="text" class="answer-input" data-answer="6803.4" data-points="2"> kg</li>
+                    <li>¿Cuántas vacas caben? <input type="text" class="answer-input" data-answer="13" data-points="2"> vacas</li>
+                    <li>Margen seguridad $10\%$, recalcule: <input type="text" class="answer-input" data-answer="12" data-points="2"> vacas</li>
+                    <li>Para 50 vacas, ¿cuántos viajes? <input type="text" class="answer-input" data-answer="4.17" data-points="2"> viajes</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 15: Mezcla de Concentrado</h3>
+            <div class="exercise-content">
+                <p>Fórmula por tonelada: Maíz: 500 kg, Soya: 300 kg, Subproductos: 200 kg. Presentación comercial: Maíz: bultos 100 lb, Soya: bultos 50 kg, Subproductos: bultos 88 lb.</p>
+                <ol>
+                    <li>Para 5 toneladas, ¿cuántos bultos de cada uno? Maíz: <input type="text" class="answer-input" data-answer="55.12" data-points="2">, Soya: <input type="text" class="answer-input" data-answer="30" data-points="2">, Subproductos: <input type="text" class="answer-input" data-answer="24.41" data-points="2"></li>
+                    <li>Costo total si maíz $45,000/bulto, soya $125,000/bulto, subproductos $25,000/bulto: <input type="text" class="answer-input" data-answer="4999900" data-points="2">$</li>
+                    <li>Costo por kg de mezcla final: <input type="text" class="answer-input" data-answer="999.98" data-points="2">$</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 16: Conversión de Temperatura</h3>
+            <div class="exercise-content">
+                <p>Una temperatura de 25°C. Convertir a Fahrenheit.</p>
+                <p><strong>Solución:</strong> (25 × <input type="text" class="answer-input" data-answer="$\frac{9}{5}$" data-points="2">) + 32 = <input type="text" class="answer-input" data-answer="77" data-points="2"> °F</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 17: Densidad de Alimento</h3>
+            <div class="exercise-content">
+                <p>Un alimento tiene densidad de 0.85 kg/L. ¿Cuántos litros ocupa 250 kg?</p>
+                <p><strong>Solución:</strong> 250 kg ÷ <input type="text" class="answer-input" data-answer="0.85" data-points="2"> = <input type="text" class="answer-input" data-answer="294.12" data-points="2"> L</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 18: Velocidad de Crecimiento</h3>
+            <div class="exercise-content">
+                <p>Un pollo crece 2 libras por semana. ¿Cuántos kg por día?</p>
+                <p><strong>Solución:</strong> 2 lb/sem × <input type="text" class="answer-input" data-answer="0.4536" data-points="2"> kg/lb ÷ 7 días = <input type="text" class="answer-input" data-answer="0.13" data-points="2"> kg/día</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 19: Dosificación de Vacuna</h3>
+            <div class="exercise-content">
+                <p>Dosis: 0.5 mL por 10 kg de peso. Animal: ternera de 180 lb.</p>
+                <p><strong>Paso 1:</strong> Convertir peso a kg: 180 lb × <input type="text" class="answer-input" data-answer="0.4536" data-points="2"> = <input type="text" class="answer-input" data-answer="81.65" data-points="2"> kg</p>
+                <p><strong>Paso 2:</strong> Calcular dosis: <input type="text" class="answer-input" data-answer="4.08" data-points="2"> mL</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 20: Producción de Huevo</h3>
+            <div class="exercise-content">
+                <p>Una gallina produce 0.3 kg de huevo por semana. ¿Cuántos gramos por día?</p>
+                <p><strong>Solución:</strong> 0.3 kg/sem × <input type="text" class="answer-input" data-answer="1000" data-points="2"> g/kg ÷ 7 días = <input type="text" class="answer-input" data-answer="42.86" data-points="2"> g/día</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 21: Área de Pastoreo</h3>
+            <div class="exercise-content">
+                <p>Un ganadero tiene 12 hectáreas para 30 vacas. ¿Cuántos metros cuadrados por vaca?</p>
+                <p><strong>Solución:</strong> 12 ha × <input type="text" class="answer-input" data-answer="10000" data-points="2"> $m^{2}$/ha ÷ 30 vacas = <input type="text" class="answer-input" data-answer="4000" data-points="2"> $m^{2}$/vaca</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 22: Consumo de Concentrado</h3>
+            <div class="exercise-content">
+                <p>Un cerdo consume 2.5 kg de concentrado al día. ¿Cuántas libras consume en un mes?</p>
+                <p><strong>Solución:</strong> 2.5 kg/día × <input type="text" class="answer-input" data-answer="30" data-points="2"> días × <input type="text" class="answer-input" data-answer="2.205" data-points="2"> lb/kg = <input type="text" class="answer-input" data-answer="165.38" data-points="2"> lb</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 23: Volumen de Establo</h3>
+            <div class="exercise-content">
+                <p>Un establo tiene 150 $m^{3}$ de volumen. ¿Cuántos galones es?</p>
+                <p><strong>Solución:</strong> 150 $m^{3}$ × <input type="text" class="answer-input" data-answer="1000" data-points="2"> L/$m^{3}$ × <input type="text" class="answer-input" data-answer="0.2642" data-points="2"> gal/L = <input type="text" class="answer-input" data-answer="39630" data-points="2"> gal</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 24: Peso de Forraje</h3>
+            <div class="exercise-content">
+                <p>Un camión lleva 8 toneladas de forraje. ¿Cuántas arrobas es?</p>
+                <p><strong>Solución:</strong> 8 t × <input type="text" class="answer-input" data-answer="1000" data-points="2"> kg/t ÷ <input type="text" class="answer-input" data-answer="12.5" data-points="2"> kg/arroba = <input type="text" class="answer-input" data-answer="640" data-points="2"> arrobas</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 25: Conversión de Presión</h3>
+            <div class="exercise-content">
+                <p>Una presión de 15 psi (libras por pulgada cuadrada). Convertir a kPa (1 psi = 6.895 kPa).</p>
+                <p><strong>Solución:</strong> 15 psi × <input type="text" class="answer-input" data-answer="6.895" data-points="2"> = <input type="text" class="answer-input" data-answer="103.43" data-points="2"> kPa</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 26: Rendimiento de Leche</h3>
+            <div class="exercise-content">
+                <p>Una vaca produce 25 L de leche al día. ¿Cuántos galones produce en una semana?</p>
+                <p><strong>Solución:</strong> 25 L/día × <input type="text" class="answer-input" data-answer="7" data-points="2"> días × <input type="text" class="answer-input" data-answer="0.2642" data-points="2"> gal/L = <input type="text" class="answer-input" data-answer="46.24" data-points="2"> gal</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 27: Dosis de Antibiótico</h3>
+            <div class="exercise-content">
+                <p>Dosis: 10 mg por kg de peso. Animal: ternera de 150 lb. Presentación: 100 mg/mL.</p>
+                <p><strong>Paso 1:</strong> Convertir peso a kg: 150 lb × <input type="text" class="answer-input" data-answer="0.4536" data-points="2"> = <input type="text" class="answer-input" data-answer="68.04" data-points="2"> kg</p>
+                <p><strong>Paso 2:</strong> Calcular dosis total: <input type="text" class="answer-input" data-answer="680.4" data-points="2"> mg</p>
+                <p><strong>Paso 3:</strong> Volumen a aplicar: <input type="text" class="answer-input" data-answer="6.8" data-points="2"> mL</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 28: Conversión de Velocidad</h3>
+            <div class="exercise-content">
+                <p>Una velocidad de 60 km/h. Convertir a m/s.</p>
+                <p><strong>Solución:</strong> 60 km/h × <input type="text" class="answer-input" data-answer="1000" data-points="2"> m/km ÷ <input type="text" class="answer-input" data-answer="3600" data-points="2"> s/h = <input type="text" class="answer-input" data-answer="16.67" data-points="2"> m/s</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 29: Área de Invernadero</h3>
+            <div class="exercise-content">
+                <p>Un invernadero tiene 500 $m^{2}$. ¿Cuántos pies cuadrados es?</p>
+                <p><strong>Solución:</strong> 500 $m^{2}$ × <input type="text" class="answer-input" data-answer="10.764" data-points="2"> ft²/$m^{2}$ = <input type="text" class="answer-input" data-answer="5382" data-points="2"> ft²</p>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 30: Costo por Unidad</h3>
+            <div class="exercise-content">
+                <p>Un bulto de 50 kg de alimento cuesta $120,000. ¿Cuánto cuesta por libra?</p>
+                <p><strong>Solución:</strong> $120,$000 \div 50$ kg × <input type="text" class="answer-input" data-answer="2.205" data-points="2"> lb/kg = <input type="text" class="answer-input" data-answer="5292" data-points="2">$ por libra</p>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+        
+        <button class="submit-btn" onclick="checkAnswers()">Calcular Puntuación</button>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <div class="summary-table">
+            <h3>Tabla Resumen de Factores</h3>
+            <table>
+                <tr>
+                    <th>De</th>
+                    <th>A</th>
+                    <th>Multiplicar por</th>
+                </tr>
+                <tr>
+                    <td>kg</td>
+                    <td>lb</td>
+                    <td>2.205</td>
+                </tr>
+                <tr>
+                    <td>lb</td>
+                    <td>kg</td>
+                    <td>0.4536</td>
+                </tr>
+                <tr>
+                    <td>L</td>
+                    <td>gal</td>
+                    <td>0.2642</td>
+                </tr>
+                <tr>
+                    <td>gal</td>
+                    <td>L</td>
+                    <td>3.785</td>
+                </tr>
+                <tr>
+                    <td>ha</td>
+                    <td>$m^{2}$</td>
+                    <td>10,000</td>
+                </tr>
+                <tr>
+                    <td>ha</td>
+                    <td>acres</td>
+                    <td>2.471</td>
+                </tr>
+                <tr>
+                    <td>acres</td>
+                    <td>ha</td>
+                    <td>0.4047</td>
+                </tr>
+                <tr>
+                    <td>m</td>
+                    <td>ft</td>
+                    <td>3.281</td>
+                </tr>
+                <tr>
+                    <td>ft</td>
+                    <td>m</td>
+                    <td>0.3048</td>
+                </tr>
+                <tr>
+                    <td>t</td>
+                    <td>lb</td>
+                    <td>2,205</td>
+                </tr>
+                <tr>
+                    <td>°C</td>
+                    <td>°F</td>
+                    <td>($\frac{9}{5}$) + 32</td>
+                </tr>
+                <tr>
+                    <td>°F</td>
+                    <td>°C</td>
+                    <td>(x-32) × $\frac{5}{9}$</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="reflection">
+            <h3>Importancia de las Conversiones:</h3>
+            <ul>
+                <li><strong>Comercio internacional:</strong> Productos en libras, onzas, galones</li>
+                <li><strong>Literatura técnica:</strong> Muchas en sistema inglés</li>
+                <li><strong>Dosificaciones:</strong> Precisión vital en mg, mL, kg</li>
+                <li><strong>Normatividad:</strong> Estándares en diferentes unidades</li>
+                <li><strong>Equipos importados:</strong> Especificaciones en pulgadas, pies</li>
+            </ul>
+            <p><strong>Consejos prácticos:</strong></p>
+            <ol>
+                <li>Siempre escriba las unidades</li>
+                <li>Use factores de conversión como fracciones</li>
+                <li>Verifique que unidades se cancelan</li>
+                <li>Redondee apropiadamente al contexto</li>
+                <li>Mantenga tabla de conversiones a mano</li>
+            </ol>
+            <p>Dominar conversiones evita errores costosos y permite trabajar con información global.</p>
+        </div>
+    </div>
+    
+    <script>
+        function checkAnswers() {
+            const inputs = document.querySelectorAll('.answer-input');
+            let totalPoints = 0;
+            let maxPoints = 0;
+            let answeredCount = 0;
+            
+            inputs.forEach(input => {
+                const answer = input.value.trim();
+                const correctAnswer = input.dataset.answer;
+                const points = parseFloat(input.dataset.points);
+                
+                maxPoints += points;
+                
+                if (answer) {
+                    answeredCount++;
+                    let isCorrect = false;
+                    
+                    // Handle different answer formats
+                    if (answer === correctAnswer) {
+                        isCorrect = true;
+                    } else if (!isNaN(answer) && !isNaN(correctAnswer)) {
+                        // For numerical answers, check if they're close enough
+                        const tolerance = 0.01; // $1\%$ tolerance
+                        const userNum = parseFloat(answer);
+                        const correctNum = parseFloat(correctAnswer);
+                        if (Math.abs(userNum - correctNum) / correctNum < tolerance) {
+                            isCorrect = true;
+                        }
+                    }
+                    
+                    if (isCorrect) {
+                        totalPoints += points;
+                        input.style.borderColor = '#28a745';
+                    } else {
+                        input.style.borderColor = '#dc3545';
+                    }
+                }
+            });
+            
+            // Calculate percentage for progress bar
+            const percentage = (answeredCount / inputs.length) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+            
+            // Display score
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.textContent = `Puntuación: ${totalPoints.toFixed(1)}/${maxPoints.toFixed(1)}`;
+            scoreDisplay.style.display = 'block';
+            
+            // Show feedback
+            const feedback = document.getElementById('feedback');
+            feedback.style.display = 'block';
+            
+            if (totalPoints >= maxPoints * 0.7) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `<h3>¡Excelente!</h3>
+                                    <p>Has obtenido ${totalPoints.toFixed(1)} de ${maxPoints.toFixed(1)} puntos (${(totalPoints/maxPoints*100).toFixed(1)}%).</p>
+                                    <p>Has dominado las conversiones de unidades en producción pecuaria.</p>`;
+            } else if (totalPoints >= maxPoints * 0.5) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `<h3>Buen trabajo</h3>
+                                    <p>Has obtenido ${totalPoints.toFixed(1)} de ${maxPoints.toFixed(1)} puntos (${(totalPoints/maxPoints*100).toFixed(1)}%).</p>
+                                    <p>Continúa practicando para mejorar tus habilidades.</p>`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `<h3>Necesitas más práctica</h3>
+                                    <p>Has obtenido ${totalPoints.toFixed(1)} de ${maxPoints.toFixed(1)} puntos (${(totalPoints/maxPoints*100).toFixed(1)}%).</p>
+                                    <p>Revisa las tablas de conversión y vuelve a intentarlo.</p>`;
+            }
+            
+            // Scroll to feedback
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Add enter key support for inputs
+        document.querySelectorAll('.answer-input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswers();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
